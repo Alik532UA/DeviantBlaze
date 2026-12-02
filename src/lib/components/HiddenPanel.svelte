@@ -188,9 +188,9 @@
 						</svg>
 					{/key}
 				</span>
-				<span class="action-title"
-					>{isFullscreen ? langStore.t('fullscreen_exit') : langStore.t('fullscreen')}</span
-				>
+				<span class="action-title">
+					{isFullscreen ? langStore.t('fullscreen_exit') : langStore.t('fullscreen')}
+				</span>
 			</button>
 		{/if}
 	</div>

@@ -183,12 +183,12 @@
 				</svg>
 			{/key}
 		</div>
-		<span class="nav-sublabel"
-			>{isDark ? langStore.t('theme_dark') : langStore.t('theme_light')}</span
-		>
-		<span class="nav-tooltip"
-			>{isDark ? langStore.t('theme_toggle_tip_dark') : langStore.t('theme_toggle_tip_light')}</span
-		>
+		<span class="nav-sublabel">
+			{isDark ? langStore.t('theme_dark') : langStore.t('theme_light')}
+		</span>
+		<span class="nav-tooltip">
+			{isDark ? langStore.t('theme_toggle_tip_dark') : langStore.t('theme_toggle_tip_light')}
+		</span>
 	</button>
 </nav>
 

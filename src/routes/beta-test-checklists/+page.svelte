@@ -295,12 +295,12 @@
 			<!-- Overall Progress & Actions -->
 			<div class="beta-summary-card">
 				<div class="progress-info">
-					<span class="progress-label"
-						>{lang === 'uk' ? 'Загальний поступ:' : 'Overall progress:'}</span
-					>
-					<strong class="progress-value" data-testid="beta-progress-value"
-						>{doneCount} / {totalCount}</strong
-					>
+					<span class="progress-label">
+						{lang === 'uk' ? 'Загальний поступ:' : 'Overall progress:'}
+					</span>
+					<strong class="progress-value" data-testid="beta-progress-value">
+						{doneCount} / {totalCount}
+					</strong>
 					{#if otherVersionCount > 0}
 						<span class="stale-count">
 							({lang === 'uk' ? 'з іншої збірки:' : 'from other builds:'}

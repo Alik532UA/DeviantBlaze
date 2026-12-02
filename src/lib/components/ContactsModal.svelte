@@ -77,20 +77,26 @@
 						<a
 							href="https://music.youtube.com/watch?v=tlZPReIOTuQ&si=D8i77XIoe5O871U4"
 							target="_blank"
-							rel="noopener noreferrer">YouTube Music</a
+							rel="noopener noreferrer"
 						>
+							YouTube Music
+						</a>
 						<span>·</span>
 						<a
 							href="https://open.spotify.com/album/6J3G38WFCEGf97AqrCp8Dq"
 							target="_blank"
-							rel="noopener noreferrer">Spotify</a
+							rel="noopener noreferrer"
 						>
+							Spotify
+						</a>
 						<span>·</span>
 						<a
 							href="https://music.apple.com/ua/album/%D0%BD%D1%83%D0%BB%D1%8C/6805608429?i=6805608430"
 							target="_blank"
-							rel="noopener noreferrer">Apple Music</a
+							rel="noopener noreferrer"
 						>
+							Apple Music
+						</a>
 					</div>
 				</div>
 			</div>

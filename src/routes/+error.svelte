@@ -14,6 +14,8 @@
 	<p style="font-size: 1.25rem; opacity: 0.8;">{page.error?.message || 'Сторінку не знайдено'}</p>
 	<a
 		href="{page.url.origin}/DeviantBlaze"
-		style="margin-top: 2rem; color: #ff5533; text-decoration: underline;">Повернутися на головну</a
+		style="margin-top: 2rem; color: #ff5533; text-decoration: underline;"
 	>
+		Повернутися на головну
+	</a>
 </main>

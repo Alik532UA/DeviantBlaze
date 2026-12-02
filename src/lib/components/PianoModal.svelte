@@ -429,11 +429,9 @@
 								onclick={() => playChord(chord)}
 							>
 								<span class="chord-name">{chord.name}</span>
-								<span class="chord-sub"
-									>{chord.type === 'minor'
-										? langStore.t('chord_minor')
-										: langStore.t('chord_major')}</span
-								>
+								<span class="chord-sub">
+									{chord.type === 'minor' ? langStore.t('chord_minor') : langStore.t('chord_major')}
+								</span>
 								<span class="chord-notes">{chord.notes.join(' • ')}</span>
 							</button>
 						{/each}
