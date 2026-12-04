@@ -46,7 +46,33 @@
 
 - Прямий доступ до `localStorage` поза фасадом `#lib/services/storage.js` заборонено (STORAGE-NAMESPACE § 4).
 - Метод `storage.clear()` очищує виключно власні ключі за префіксом (STORAGE-NAMESPACE § 3).
-- Разова міграція старих ключів виконується функцією `migrateLegacyKeys()` (STORAGE-NAMESPACE § 5).
+- `migrateLegacyKeys()` видаляє лише `deviantblaze-theme` (власність підтверджена початковим кодом `14ef8d9`); `deviantblaze-lang` і `deviantblaze-icon-style` лише копіюються, бо окремого доказу власності немає.
+- Прямий доступ до Cache API/service worker та їхня очистка не застосовуються: застосунок не реєструє service worker і не створює Cache API кешів.
+
+### Реєстр усіх namespace на спільному origin
+
+| Проєкт               | Префікс (prod)      | Префікс (dev)           |
+| -------------------- | ------------------- | ----------------------- |
+| adoptananimal        | `adoptananimal_`    | `adoptananimal-dev_`    |
+| VetCrewEmergency     | `vetcrewemergency_` | `vetcrewemergency-dev_` |
+| VetCrewGames         | `vetcrewgames_`     | `vetcrewgames-dev_`     |
+| DigitalWorkshop      | `digitalworkshop_`  | `digitalworkshop-dev_`  |
+| MindStep             | `mindstep_`         | `mindstep-dev_`         |
+| Slovko               | `slovko_`           | `slovko-dev_`           |
+| CV                   | `cv-svelte_`        | `cv-svelte-dev_`        |
+| as5.odesa.ua         | `as5.odesa.ua_`     | `as5.odesa.ua-dev_`     |
+| teatralo4ka.odesa.ua | `teatralo4ka_`      | `teatralo4ka-dev_`      |
+| HotPaste             | `hotpaste_`         | `hotpaste-dev_`         |
+| AudioRemote          | `audioremote_`      | `audioremote-dev_`      |
+| DeviantBlaze         | `deviantblaze_`     | `deviantblaze-dev_`     |
+
+### STORAGE-NAMESPACE-v10 — 96/100
+
+Повторна оцінка 2026-12-04: фасад ізолює prod/dev і чистить лише власні ключі;
+first-frame theme читає метадані; ESLint забороняє прямий Web Storage; міграція
+видаляє лише історично підтверджений theme key, а інші ambiguous keys копіює.
+Cache API/service worker тут незастосовні — застосунок їх не створює. Чотири
+бали залишено за legacy keys, які без доказу власності навмисно збережені.
 
 ---
 

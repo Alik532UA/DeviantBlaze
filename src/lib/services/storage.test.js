@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { storage, STORAGE_PREFIX } from './storage.js';
+import { PROJECT_PREFIX, storagePrefixFor } from './storagePrefix.js';
 
 describe('storage facade (STORAGE-NAMESPACE-v10)', () => {
 	let mockStorage;
@@ -27,6 +28,18 @@ describe('storage facade (STORAGE-NAMESPACE-v10)', () => {
 			localStorage: fake,
 			sessionStorage: fake
 		});
+	});
+
+	it('separates production and development namespaces without prefix overlap', () => {
+		const production = storagePrefixFor('prod');
+		const development = storagePrefixFor('dev');
+
+		expect(production).toBe(PROJECT_PREFIX);
+		expect(development).toBe('deviantblaze-dev_');
+		expect(development.startsWith(production)).toBe(false);
+		expect(STORAGE_PREFIX).toBe(
+			storagePrefixFor(import.meta.env.VITE_ENV ?? (import.meta.env.DEV ? 'dev' : 'prod'))
+		);
 	});
 
 	it('prefixes every key with STORAGE_PREFIX', () => {

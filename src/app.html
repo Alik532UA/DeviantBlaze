@@ -46,8 +46,11 @@
 		<script>
 			// Prevent theme flash on load
 			try {
+				const themeMeta = document.querySelector('meta[name="theme-first-frame"]');
+				const legacyThemeMeta = document.querySelector('meta[name="theme-legacy-first-frame"]');
 				const saved =
-					localStorage.getItem('deviantblaze_theme') || localStorage.getItem('deviantblaze-theme');
+					(themeMeta && localStorage.getItem(themeMeta.content)) ||
+					(legacyThemeMeta && localStorage.getItem(legacyThemeMeta.content));
 				const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 				const theme = saved || (prefersDark ? 'dark' : 'light');
 				document.documentElement.setAttribute('data-theme', theme);

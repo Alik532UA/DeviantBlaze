@@ -184,16 +184,18 @@ export function removeItem(key) {
  */
 export function migrateLegacyKeys() {
 	if (!isBrowser) return;
-	const s = window.localStorage;
-	if (!s) return;
 
 	try {
+		const s = window.localStorage;
+		if (!s) return;
+
 		const migrationMarker = STORAGE_PREFIX + '__migrated_v1';
 		if (s.getItem(migrationMarker)) return;
 
-		/** Map of old keys known to have been written by DeviantBlaze */
-		const LEGACY_OWNED = {
-			'deviantblaze-theme': 'theme',
+		// Theme ownership is verified in initial commit 14ef8d9. Other
+		// historical keys are copied but retained unless ownership is proven.
+		const LEGACY_OWNED = { 'deviantblaze-theme': 'theme' };
+		const LEGACY_COPY_ONLY = {
 			'deviantblaze-lang': 'lang',
 			'deviantblaze-icon-style': 'icon_style'
 		};
@@ -203,6 +205,13 @@ export function migrateLegacyKeys() {
 			if (val !== null && s.getItem(STORAGE_PREFIX + newSubkey) === null) {
 				s.setItem(STORAGE_PREFIX + newSubkey, val);
 				s.removeItem(oldKey);
+			}
+		}
+
+		for (const [oldKey, newSubkey] of Object.entries(LEGACY_COPY_ONLY)) {
+			const val = s.getItem(oldKey);
+			if (val !== null && s.getItem(STORAGE_PREFIX + newSubkey) === null) {
+				s.setItem(STORAGE_PREFIX + newSubkey, val);
 			}
 		}
 

@@ -3,10 +3,13 @@
  * Guaranteed unique prefix per application on shared GitHub Pages origin (alik532ua.github.io).
  */
 
-const PROJECT_PREFIX = 'deviantblaze_';
+export const PROJECT_PREFIX = 'deviantblaze_';
+
+export function storagePrefixFor(environment) {
+	return environment === 'prod' ? PROJECT_PREFIX : `${PROJECT_PREFIX.slice(0, -1)}-${environment}_`;
+}
 
 /** Environment qualifier: production uses project prefix, dev builds use -dev_ */
-const ENV = import.meta.env.VITE_ENV ?? 'prod';
+const ENV = import.meta.env.VITE_ENV ?? (import.meta.env.DEV ? 'dev' : 'prod');
 
-export const STORAGE_PREFIX =
-	ENV === 'prod' ? PROJECT_PREFIX : `${PROJECT_PREFIX.slice(0, -1)}-${ENV}_`;
+export const STORAGE_PREFIX = storagePrefixFor(ENV);
