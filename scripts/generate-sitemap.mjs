@@ -3,8 +3,19 @@ import { join } from 'node:path';
 import { escapeXml, headOf, htmlFiles } from './check-build/seo.mjs';
 
 const BUILD = 'build';
+const HIDDEN_ROUTES = Object.values(
+	JSON.parse(readFileSync('src/lib/i18n/hidden-routes.json', 'utf8'))
+);
+const isHiddenFile = (file) =>
+	HIDDEN_ROUTES.some((slug) =>
+		file
+			.replace(/\\/g, '/')
+			.split('/')
+			.some((seg) => seg === slug || seg === `${slug}.html`)
+	);
 
 const urls = htmlFiles(BUILD)
+	.filter((file) => !isHiddenFile(file))
 	.map((file) => headOf(readFileSync(file, 'utf8')))
 	.filter((head) => !head.noindex)
 	.map((head) => head.named('canonical')[0])

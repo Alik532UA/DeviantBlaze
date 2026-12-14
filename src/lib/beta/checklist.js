@@ -3,6 +3,11 @@
  * Single source of truth for beta checks, invariant verification, and marks.
  */
 
+import hiddenRoutes from '#lib/i18n/hidden-routes.json';
+
+/** @type {string} */
+export const BETA_ROUTE = hiddenRoutes.betaChecklist;
+
 /**
  * @typedef {'uk' | 'en'} ChecklistLang
  * @typedef {'manual' | 'testable' | 'covered'} Coverage
@@ -12,10 +17,15 @@
  * @property {string} uk
  * @property {string} en
  *
+ * @typedef {Object} LocalizedSteps
+ * @property {string[]} uk
+ * @property {string[]} en
+ *
  * @typedef {Object} BetaCheck
  * @property {string} id
  * @property {Localized} category
  * @property {Localized} text
+ * @property {LocalizedSteps} [steps]
  * @property {string} [testid]
  * @property {boolean} [negative]
  * @property {Coverage} coverage
@@ -48,8 +58,8 @@ export const BETA_TABS = [
 				id: 'common_1',
 				category: { uk: 'Тема', en: 'Theme' },
 				text: {
-					uk: 'Натисніть кнопку зміни теми в шапці. Тема сайту мусить перемкнутися між темною та світлою з відповідною зміною кольорів тла й логотипу',
-					en: 'Click the theme toggle button in the header. The site theme must switch between dark and light with corresponding changes in background and logo colors'
+					uk: 'Натисніть кнопку зміни теми в шапці («Світла» / «Темна»). Тема сайту мусить перемкнутися між темною та світлою з відповідною зміною кольорів тла й логотипу',
+					en: 'Click the theme toggle button in the header ("Light" / "Dark"). The site theme must switch between dark and light with corresponding changes in background and logo colors'
 				},
 				testid: 'theme-toggle-btn',
 				coverage: 'manual'
@@ -58,8 +68,18 @@ export const BETA_TABS = [
 				id: 'common_2',
 				category: { uk: 'Тема', en: 'Theme' },
 				text: {
-					uk: 'Оберіть світлу тему й перезавантажте сторінку. Темна тема не мусить блимнути при старті',
-					en: 'Choose the light theme and reload the page. The dark theme must not flash on start'
+					uk: 'Після перезавантаження сторінки світла тема мусить зберегтися одразу без миготіння темного тла',
+					en: 'After reloading the page, the light theme must persist immediately without flashing a dark background'
+				},
+				steps: {
+					uk: [
+						'У верхньому меню натисніть кнопку зміни теми («Світла»), щоб увімкнути світлу тему',
+						'Перезавантажте сторінку в браузері'
+					],
+					en: [
+						'Click the theme toggle button ("Light") in the top navigation to switch to the light theme',
+						'Reload the page in the browser'
+					]
 				},
 				testid: 'theme-toggle-btn',
 				negative: true,
@@ -79,8 +99,20 @@ export const BETA_TABS = [
 				id: 'common_4',
 				category: { uk: 'Фортепіано', en: 'Piano' },
 				text: {
-					uk: 'У нижній панелі дій оберіть «Фортепіано». Мусить відкритися інтерактивне 88-клавішне фортепіано зі звуком',
-					en: 'In the bottom action panel, select "Piano". The interactive 88-key piano modal with sound must open'
+					uk: 'Мусить відкритися вікно «Акустичне Фортепіано» з інтерактивною клавіатурою та вкладкою «Акорди», що відтворюють звук і показують зіграну ноту вгорі',
+					en: 'The "Acoustic Piano" modal must open with an interactive keyboard and "Chords" tab that play sound and show the played note at the top'
+				},
+				steps: {
+					uk: [
+						'На головному екрані прокрутіть коліщатко миші вниз або натисніть нижню крапку індикатора праворуч («Інструменти»), щоб відкрити нижню панель дій',
+						'Натисніть кнопку «Фортепіано»',
+						'Натисніть кілька клавіш або перемкніться на вкладку «Акорди» та зіграйте акорд'
+					],
+					en: [
+						'On the main screen, scroll down or click the bottom dot of the right scroll indicator ("Tools") to reveal the bottom action panel',
+						'Click the "Piano" button',
+						'Press several keys or switch to the "Chords" tab and play a chord'
+					]
 				},
 				testid: 'piano-open-btn',
 				coverage: 'manual'
@@ -89,8 +121,18 @@ export const BETA_TABS = [
 				id: 'common_5',
 				category: { uk: 'Візуалізація', en: 'Visualizer' },
 				text: {
-					uk: "У нижній панелі дій оберіть «Візуалізація». Мусить увімкнутися аудіовізуалізатор концертного рівня та з'явитися плаваюча панель VJ",
-					en: 'In the bottom action panel, select "Visualizer". The concert audio visualizer must start and the floating VJ bar must appear'
+					uk: "Мусить увімкнутися повноекранний аудіовізуалізатор та з'явитися плаваюча панель керування з джерелами («Мікрофон», «З колонок») і режимами («Спектр», «Хвиля», «Радар»)",
+					en: 'The fullscreen audio visualizer must start and the floating control bar must appear with sources ("Mic", "Speakers") and modes ("Spectrum", "Wave", "Radar")'
+				},
+				steps: {
+					uk: [
+						'На головному екрані перейдіть на нижню панель дій («Інструменти»)',
+						'Натисніть кнопку «Візуалізація»'
+					],
+					en: [
+						'On the main screen, navigate to the bottom action panel ("Tools")',
+						'Click the "Visualizer" button'
+					]
 				},
 				testid: 'vj-toggle-btn',
 				coverage: 'manual'
@@ -99,8 +141,20 @@ export const BETA_TABS = [
 				id: 'common_6',
 				category: { uk: 'Візуалізація', en: 'Visualizer' },
 				text: {
-					uk: 'Натисніть кнопку згортання панелі VJ. Панель мусить згорнутися в круглу кнопку-глазик, прозорість якої залежить від наближення курсора',
-					en: 'Click the VJ bar collapse button. The bar must collapse into a round eye button whose opacity depends on cursor proximity'
+					uk: 'Панель мусить згорнутися в круглу кнопку-око, прозорість якої змінюється залежно від наближення курсора й згасає після паузи без руху',
+					en: 'The bar must collapse into a round eye button whose opacity depends on cursor proximity and fades out after idle pause'
+				},
+				steps: {
+					uk: [
+						'На нижній панелі дій («Інструменти») натисніть «Візуалізація»',
+						'На плаваючій панелі керування натисніть кнопку з іконкою ока («Приховати інтерфейс»)',
+						'Підведіть курсор до круглої кнопки-ока й відведіть його вбік'
+					],
+					en: [
+						'In the bottom action panel ("Tools"), click "Visualizer"',
+						'On the floating control bar, click the eye icon button ("Hide interface")',
+						'Move the cursor toward the round eye button and then away from it'
+					]
 				},
 				testid: 'vj-collapse-btn',
 				coverage: 'manual'

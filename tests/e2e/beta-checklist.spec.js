@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { BETA_TABS, tid } from '../../src/lib/beta/checklist.js';
+import { BETA_ROUTE, BETA_TABS, tid } from '../../src/lib/beta/checklist.js';
 
 /**
  * Сама сторінка чеклиста (BETA-CHECKLIST-v10 § 5.7).
@@ -11,7 +11,7 @@ import { BETA_TABS, tid } from '../../src/lib/beta/checklist.js';
  */
 
 const BASE = process.env.BASE_PATH ?? '/DeviantBlaze';
-const PAGE = `${BASE}/beta-test-checklists`;
+const PAGE = `${BASE}/${BETA_ROUTE}`;
 const firstTab = BETA_TABS[0];
 const firstCheck = firstTab.checks[0];
 const firstTid = tid(firstCheck.id);

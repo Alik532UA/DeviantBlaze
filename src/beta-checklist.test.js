@@ -1,8 +1,10 @@
 // @vitest-environment node
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { HIDDEN_ROUTES } from './lib/config/site.js';
 import {
+	BETA_ROUTE,
 	BETA_TABS,
 	BETA_UNCOVERED_ROUTES,
 	COVERED_DEBT,
@@ -41,16 +43,15 @@ describe('чеклист бета-тестування (BETA-CHECKLIST § 5)', (
 		expect(ROUTES.length).toBeGreaterThan(0);
 	});
 
-	it('сторінка чеклиста є за адресою beta-test-checklists (§ 4.1)', () => {
-		const hasPage = pages.some((f) => f.includes('beta-test-checklists'));
-		expect(hasPage, 'немає src/routes/beta-test-checklists/+page.svelte').toBe(true);
-		const hiddenJson = JSON.parse(readFileSync('src/lib/i18n/hidden-routes.json', 'utf8'));
-		expect(hiddenJson.betaChecklist).toBe('beta-test-checklists');
+	it('сторінка чеклиста є і прихована (§ 4.1)', () => {
+		const hasPage = pages.some((f) => f.endsWith(`/${BETA_ROUTE}/+page.svelte`));
+		expect(hasPage, `немає src/routes/${BETA_ROUTE}/+page.svelte`).toBe(true);
+		expect(HIDDEN_ROUTES, 'адреса чеклиста поза переліком прихованих').toContain(BETA_ROUTE);
 	});
 
 	it('кожен маршрут заявлений рівно однією вкладкою (§ 5.1)', () => {
 		const claims = (route) => BETA_TABS.filter((tab) => tab.routes.includes(route)).length;
-		const own = (route) => route.includes('beta-test-checklists') || route in BETA_UNCOVERED_ROUTES;
+		const own = (route) => route.endsWith(`/${BETA_ROUTE}`) || route in BETA_UNCOVERED_ROUTES;
 		const missing = ROUTES.filter((r) => !own(r) && claims(r) !== 1);
 		expect(missing, 'маршрут без вкладки чи з кількома').toEqual([]);
 	});
@@ -85,6 +86,19 @@ describe('чеклист бета-тестування (BETA-CHECKLIST § 5)', (
 				if (/^\s*\d/.test(c.text.uk)) bad.push(`${c.id}: номер у тексті`);
 				if (/data-testid|\$state|\.svelte\b|localStorage/.test(c.text.uk))
 					bad.push(`${c.id}: внутрішня назва`);
+				if (/'/.test(c.text.uk) && /[ʼ’]/.test(c.text.uk)) bad.push(`${c.id}: два види апострофа`);
+				if (c.steps) {
+					if (c.steps.uk.length === 0 || c.steps.uk.length !== c.steps.en.length)
+						bad.push(`${c.id}: порожні чи непарні кроки`);
+					if (c.steps.uk.some((s) => !s.trim()) || c.steps.en.some((s) => !s.trim()))
+						bad.push(`${c.id}: порожній крок`);
+					if (c.steps.en.some((s) => /[Ѐ-ӿ]/.test(s)))
+						bad.push(`${c.id}: кирилиця в англійському кроці`);
+					if ([...c.steps.uk, ...c.steps.en].some((s) => /^\s*\d+[.)]/.test(s)))
+						bad.push(`${c.id}: номер у кроці`);
+					if (c.steps.uk.some((s) => /data-testid|\$state|\.svelte\b|localStorage/.test(s)))
+						bad.push(`${c.id}: внутрішня назва в кроці`);
+				}
 				if (tid(c.id).includes('_')) bad.push(`${c.id}: локатор із підкресленням`);
 			}
 			if (!tab.checks.some((c) => c.coverage === 'manual')) bad.push(`${tab.id}: немає manual`);

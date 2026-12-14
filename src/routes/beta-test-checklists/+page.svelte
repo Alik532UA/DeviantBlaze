@@ -444,6 +444,14 @@
 									{check.text[lang]}
 								</p>
 
+								{#if check.steps?.[lang]?.length}
+									<ol class="check-steps" data-testid="beta-check-{checkTid}-steps">
+										{#each check.steps[lang] as step, stepIdx (stepIdx)}
+											<li>{step}</li>
+										{/each}
+									</ol>
+								{/if}
+
 								{#if check.coverage === 'covered' && check.test}
 									<div class="test-source-info">
 										<small>Тест: <code>{check.test}</code></small>
@@ -576,6 +584,12 @@
 	}
 
 	.beta-page {
+		--bg-surface: light-dark(#ffffff, #18181b);
+		--border-main: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
+		--vote-ok: light-dark(#15803d, #22c55e);
+		--vote-fail: light-dark(#dc2626, #ef4444);
+		--vote-unclear: light-dark(#b45309, #fbbf24);
+		--vote-skip: light-dark(#0284c7, #38bdf8);
 		min-height: 100dvh;
 		width: 100%;
 		background: #09090c;
@@ -935,7 +949,7 @@
 	/* Check card & border coloring */
 	.check-card {
 		background: rgba(255, 255, 255, 0.03);
-		border: 2px solid rgba(255, 255, 255, 0.08);
+		border: 1px solid var(--border-main);
 		border-radius: 14px;
 		padding: 1.1rem 1.25rem;
 		transition:
@@ -944,25 +958,25 @@
 	}
 
 	:global([data-theme='light']) .check-card {
-		background: #ffffff;
-		border-color: rgba(0, 0, 0, 0.08);
+		background: var(--bg-surface);
+		border-color: var(--border-main);
 		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 	}
 
 	.check-card.vote-ok {
-		border-color: #22c55e;
+		border: 2px solid var(--vote-ok);
 	}
 
 	.check-card.vote-fail {
-		border-color: #ef4444;
+		border: 2px solid var(--vote-fail);
 	}
 
 	.check-card.vote-unclear {
-		border-color: #fbbf24;
+		border: 2px solid var(--vote-unclear);
 	}
 
 	.check-card.vote-skip {
-		border-color: #38bdf8;
+		border: 2px solid var(--vote-skip);
 	}
 
 	.check-top-meta {
@@ -1009,6 +1023,17 @@
 		margin: 0 0 1rem;
 		font-size: 0.95rem;
 		line-height: 1.5;
+	}
+
+	.check-steps {
+		margin: -0.35rem 0 1rem;
+		padding-left: 1.35rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+		font-size: 0.87rem;
+		line-height: 1.45;
+		color: light-dark(#4b5563, #d1d5db);
 	}
 
 	.test-source-info {
@@ -1059,51 +1084,51 @@
 
 	/* Unpicked button subtle color hints via color-mix (§ 3.2) */
 	.vote-btn.vote-ok:not(.picked) {
-		background: color-mix(in srgb, transparent, #22c55e 6%);
-		border-color: color-mix(in srgb, rgba(255, 255, 255, 0.15), #22c55e 35%);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-ok) 8%);
+		border-color: color-mix(in srgb, var(--border-main), var(--vote-ok) 35%);
 	}
 
 	.vote-btn.vote-fail:not(.picked) {
-		background: color-mix(in srgb, transparent, #ef4444 6%);
-		border-color: color-mix(in srgb, rgba(255, 255, 255, 0.15), #ef4444 35%);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-fail) 8%);
+		border-color: color-mix(in srgb, var(--border-main), var(--vote-fail) 35%);
 	}
 
 	.vote-btn.vote-unclear:not(.picked) {
-		background: color-mix(in srgb, transparent, #fbbf24 6%);
-		border-color: color-mix(in srgb, rgba(255, 255, 255, 0.15), #fbbf24 35%);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-unclear) 8%);
+		border-color: color-mix(in srgb, var(--border-main), var(--vote-unclear) 35%);
 	}
 
 	.vote-btn.vote-skip:not(.picked) {
-		background: color-mix(in srgb, transparent, #38bdf8 6%);
-		border-color: color-mix(in srgb, rgba(255, 255, 255, 0.15), #38bdf8 35%);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-skip) 8%);
+		border-color: color-mix(in srgb, var(--border-main), var(--vote-skip) 35%);
 	}
 
-	/* Picked states (§ 3.2): 4px border, color background, semi-bold text */
+	/* Picked states (§ 3.2): 4px border, color background, bold text */
 	.vote-btn.vote-ok.picked {
-		border: 4px solid #22c55e;
-		background: rgba(34, 197, 94, 0.25);
-		color: #4ade80;
+		border: 4px solid var(--vote-ok);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-ok) 22%);
+		color: light-dark(#14532d, #86efac);
 		font-weight: 700;
 	}
 
 	.vote-btn.vote-fail.picked {
-		border: 4px solid #ef4444;
-		background: rgba(239, 68, 68, 0.25);
-		color: #f87171;
+		border: 4px solid var(--vote-fail);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-fail) 22%);
+		color: light-dark(#7f1d1d, #fca5a5);
 		font-weight: 700;
 	}
 
 	.vote-btn.vote-unclear.picked {
-		border: 4px solid #fbbf24;
-		background: rgba(251, 191, 36, 0.25);
-		color: #fde047;
+		border: 4px solid var(--vote-unclear);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-unclear) 22%);
+		color: light-dark(#78350f, #fde68a);
 		font-weight: 700;
 	}
 
 	.vote-btn.vote-skip.picked {
-		border: 4px solid #38bdf8;
-		background: rgba(56, 189, 248, 0.25);
-		color: #7dd3fc;
+		border: 4px solid var(--vote-skip);
+		background: color-mix(in srgb, var(--bg-surface), var(--vote-skip) 22%);
+		color: light-dark(#0c4a6e, #7dd3fc);
 		font-weight: 700;
 	}
 
