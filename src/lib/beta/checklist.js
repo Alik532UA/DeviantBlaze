@@ -3,7 +3,7 @@
  * Single source of truth for beta checks, invariant verification, and marks.
  */
 
-import hiddenRoutes from '#lib/i18n/hidden-routes.json';
+import hiddenRoutes from '#lib/i18n/hidden-routes.json' with { type: 'json' };
 
 /** @type {string} */
 export const BETA_ROUTE = hiddenRoutes.betaChecklist;

@@ -40,7 +40,11 @@
 	// 3. Persistent marks state
 	let marks = $state(/** @type {any} */ ({}));
 
+	// Сторінка пререндерена: кнопки видно раніше, ніж вони щось роблять. Ознака готовності — для e2e.
+	let hydrated = $state(false);
+
 	onMount(() => {
+		hydrated = true;
 		try {
 			const param = page.url.searchParams.get('tab');
 			if (param && BETA_TABS.some((t) => t.id === param)) {
@@ -252,7 +256,7 @@
 </svelte:head>
 
 <main class="beta-page">
-	<div class="beta-container">
+	<div class="beta-container" data-testid="beta-page-container" data-hydrated={hydrated}>
 		<!-- Header / Nav -->
 		<header class="beta-header">
 			<div class="beta-top-bar">

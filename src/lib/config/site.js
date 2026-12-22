@@ -1,4 +1,4 @@
-import hiddenRoutes from '#lib/i18n/hidden-routes.json';
+import hiddenRoutes from '#lib/i18n/hidden-routes.json' with { type: 'json' };
 
 /**
  * Canonical Site Configuration (SEO-v10.md § 1.2)

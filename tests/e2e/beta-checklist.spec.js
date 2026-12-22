@@ -16,9 +16,20 @@ const firstTab = BETA_TABS[0];
 const firstCheck = firstTab.checks[0];
 const firstTid = tid(firstCheck.id);
 
+/**
+ * Сторінка пререндерена: кнопки видно ДО гідратації, і натиск у цю мить губиться.
+ * @param {import('@playwright/test').Page} page
+ */
+async function openPage(page) {
+	await page.goto(PAGE);
+	await expect(page.getByTestId('beta-page-container')).toHaveAttribute('data-hydrated', 'true', {
+		timeout: 30_000
+	});
+}
+
 test.describe('Сторінка бета-чеклиста DeviantBlaze (§ 5.7)', () => {
 	test('позначка переживає перезавантаження', async ({ page }) => {
-		await page.goto(PAGE);
+		await openPage(page);
 		const voteBtn = page.getByTestId(`beta-vote-${firstTid}-ok-btn`);
 		await expect(voteBtn).toBeVisible();
 
@@ -33,7 +44,7 @@ test.describe('Сторінка бета-чеклиста DeviantBlaze (§ 5.7)'
 	});
 
 	test('поступ росте на 1, а повторне натискання його знімає (§ 3.3)', async ({ page }) => {
-		await page.goto(PAGE);
+		await openPage(page);
 		const voteBtn = page.getByTestId(`beta-vote-${firstTid}-ok-btn`);
 		await expect(voteBtn).toBeVisible();
 
@@ -59,7 +70,7 @@ test.describe('Сторінка бета-чеклиста DeviantBlaze (§ 5.7)'
 			});
 		});
 
-		await page.goto(PAGE);
+		await openPage(page);
 		const voteBtn = page.getByTestId(`beta-vote-${firstTid}-ok-btn`);
 		await voteBtn.click();
 
