@@ -227,7 +227,6 @@
 		padding: 0.65rem 1.4rem;
 		background: rgba(14, 14, 18, 0.65);
 		backdrop-filter: blur(20px) saturate(180%);
-		-webkit-backdrop-filter: blur(20px) saturate(180%);
 		border: 1px solid rgba(255, 255, 255, 0.12);
 		border-radius: 9999px;
 		box-shadow:

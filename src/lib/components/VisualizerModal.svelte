@@ -500,7 +500,6 @@
 		z-index: 1000;
 		background: rgba(4, 4, 6, 0.82);
 		backdrop-filter: blur(28px) saturate(180%);
-		-webkit-backdrop-filter: blur(28px) saturate(180%);
 		display: flex;
 		align-items: center;
 		justify-content: center;

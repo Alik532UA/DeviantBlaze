@@ -352,7 +352,6 @@
 		justify-content: center;
 		background: rgba(14, 14, 18, 0.78);
 		backdrop-filter: blur(20px) saturate(180%);
-		-webkit-backdrop-filter: blur(20px) saturate(180%);
 		border: 1px solid rgba(255, 255, 255, 0.16);
 		color: var(--text-primary);
 		box-shadow:
@@ -417,7 +416,6 @@
 		width: 295px;
 		background: rgba(14, 14, 18, 0.88);
 		backdrop-filter: blur(20px) saturate(180%);
-		-webkit-backdrop-filter: blur(20px) saturate(180%);
 		border: 1px solid rgba(255, 255, 255, 0.14);
 		border-radius: 20px;
 		box-shadow:

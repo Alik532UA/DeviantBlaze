@@ -637,7 +637,6 @@
 		padding: 0.6rem 0.4rem;
 		background: rgba(14, 14, 18, 0.4);
 		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		border-radius: 9999px;
 		border: 1px solid rgba(255, 255, 255, 0.08);
 		transition: opacity 0.28s ease-out;
