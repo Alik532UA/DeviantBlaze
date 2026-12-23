@@ -324,6 +324,8 @@
 </script>
 
 <main class="page-container" class:vj-idle-mode={isVJIdle}>
+	<h1 class="visually-hidden">Deviant Blaze</h1>
+
 	<!-- Dynamic Full-Screen Live Concert Background Audio Visualizer -->
 	<BackgroundVisualizer
 		bind:this={backgroundVisRef}

@@ -113,3 +113,16 @@ html.no-fullscreen .fullscreen-item {
 	z-index: 2;
 	transition: background var(--transition-speed) var(--transition-easing);
 }
+
+/* Для читалки й пошуку: на екрані назву вже показує логотип. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
