@@ -47,4 +47,23 @@ test.describe('Deviant Blaze — Smoke and Accessibility', () => {
 			`Accessibility violations found: ${JSON.stringify(criticalViolations, null, 2)}`
 		).toEqual([]);
 	});
+
+	test('browser shortcuts are not page shortcuts', async ({ page }) => {
+		await page.goto(`${BASE}/`);
+		const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+		const before = await theme();
+		const prevented = await page.evaluate(() =>
+			['f', 'g', 'v', 't', 'l'].filter(
+				(key) =>
+					!document.body.dispatchEvent(
+						new KeyboardEvent('keydown', { key, ctrlKey: true, bubbles: true, cancelable: true })
+					)
+			)
+		);
+		expect(prevented).toEqual([]);
+		expect(await theme()).toBe(before);
+
+		await page.keyboard.press('t');
+		await expect.poll(theme).not.toBe(before);
+	});
 });

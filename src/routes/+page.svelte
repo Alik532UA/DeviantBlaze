@@ -201,9 +201,12 @@
 		}
 
 		function handleKeyDown(e) {
+			// Ctrl+F, Ctrl+V, Alt+← — це браузер і система, а не наші клавіші.
+			if (e.ctrlKey || e.metaKey || e.altKey) return;
+
 			const target = /** @type {HTMLElement} */ (e.target);
 			const tag = target?.tagName?.toLowerCase();
-			if (tag === 'input' || tag === 'textarea' || target?.isContentEditable) {
+			if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
 				return;
 			}
 
