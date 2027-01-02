@@ -17,8 +17,7 @@ describe('секрети в git (SECURITY-v11 § 4.4, DOC-NO-SECRETS-IN-GIT)', (
 
 	it('.gitignore приховує .env*, .dev.vars* і .private/', () => {
 		const ignore = readFileSync('.gitignore', 'utf8');
-		expect(ignore).toMatch(/^\.env$/m);
-		expect(ignore).toMatch(/^\.env\.\*$/m);
+		expect(ignore).toMatch(/^\.env\*$/m);
 		expect(ignore).toMatch(/^\.dev\.vars\*$/m);
 		expect(ignore).toMatch(/^\.private\/?$/m);
 	});

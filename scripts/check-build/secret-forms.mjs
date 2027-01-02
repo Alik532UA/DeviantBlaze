@@ -11,9 +11,11 @@ export const SECRET_FORMS = [
 	{ name: 'Slack token', re: /\bxox[baprs]-[0-9A-Za-z-]{10,}\b/ },
 	{ name: 'Stripe secret/restricted key', re: /\b(?:sk|rk)_live_[0-9A-Za-z]{20,}\b/ },
 	{ name: 'Google API key', re: /\bAIza[0-9A-Za-z_-]{35}\b/ },
+	{ name: 'Google AI auth key', re: /\bAQ\.Ab[0-9A-Za-z_-]{20,}\b/ },
+	{ name: 'Service account JSON', re: /"type"\s*:\s*"service_account"/ },
 	{
-		name: 'OpenAI / Anthropic / LLM key',
-		re: /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{32,}\b|\bxai-[A-Za-z0-9]{32,}\b/
+		name: 'OpenAI / Anthropic / Groq / HF / xAI key',
+		re: /\b(?:sk-(?:proj-|ant-)?|gsk_|hf_|xai-)[A-Za-z0-9_-]{16,}\b/
 	},
 	{ name: 'Private key header', re: /-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----/ },
 	{ name: 'Telegram bot token', re: /\b\d{8,10}:[A-Za-z0-9_-]{35}\b/ }

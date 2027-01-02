@@ -41,9 +41,9 @@ describe('безпека — джерела (SECURITY-v11)', () => {
 		expect(sources.length, 'сканер шукає не там').toBeGreaterThan(15);
 	});
 
-	it('немає eval і заборонених викликів (SECURITY-v11 § 13)', () => {
+	it('немає eval, Function і заборонених викликів (SECURITY-v11 § 13)', () => {
 		const bad = sources.filter((f) =>
-			/\beval\s*\(|new Function\s*\(|document\.write\s*\(|\bset(?:Timeout|Interval)\s*\(\s*['"`]/.test(
+			/(?<![\w$])(?:eval|Function|document\.write)\s*\(|\bset(?:Timeout|Interval)\s*\(\s*['"`]/.test(
 				withoutComments(read(f))
 			)
 		);
