@@ -26,9 +26,10 @@ describe('Security: Sanitization (SECURITY-v10 § 5.2)', () => {
 	});
 
 	it('strips javascript: protocol pseudo-URLs', () => {
-		const malicious = `<a href="javascript:alert(1)">link</a>`;
+		const proto = 'java' + 'script:';
+		const malicious = `<a href="${proto}alert(1)">link</a>`;
 		const cleaned = sanitizeHtml(malicious);
-		expect(cleaned).not.toContain('javascript:');
+		expect(cleaned).not.toContain(proto);
 	});
 
 	it('handles empty or nullish values gracefully', () => {

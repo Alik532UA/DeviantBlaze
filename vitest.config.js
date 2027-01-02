@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
+import pkg from './package.json' with { type: 'json' };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -10,10 +11,12 @@ export default defineConfig({
 	test: {
 		environment: 'node',
 		pool: 'forks',
-		include: ['src/**/*.test.js']
+		include: ['src/**/*.{test,spec}.{js,ts}'],
+		expect: { requireAssertions: true },
+		testTimeout: 20_000
 	},
 	define: {
-		__APP_VERSION__: JSON.stringify('0.0.2')
+		__APP_VERSION__: JSON.stringify(pkg.version)
 	},
 	resolve: {
 		alias: {

@@ -58,7 +58,9 @@
 	<div
 		class="modal-backdrop"
 		role="presentation"
-		onclick={onclose}
+		onclick={(e) => {
+			if (e.target === e.currentTarget) onclose();
+		}}
 		data-testid="error-log-modal-overlay"
 	>
 		<div
@@ -68,7 +70,6 @@
 			aria-labelledby="error-log-modal-title"
 			tabindex="-1"
 			use:focusTrap
-			onclick={(e) => e.stopPropagation()}
 			data-testid="error-log-modal-container"
 		>
 			<div class="modal-header">
@@ -315,7 +316,7 @@
 											<span class="meta-pill">{item.category}</span>
 										{/if}
 									</div>
-									<span class="event-time">{new Date(item.timestamp).toLocaleTimeString()}</span>
+									<span class="event-time">{new Date(item.timestamp).toLocaleTimeString('uk-UA')}</span>
 								</div>
 								<div class="event-message">{item.message}</div>
 								{#if item.data}

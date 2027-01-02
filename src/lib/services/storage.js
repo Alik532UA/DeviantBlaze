@@ -105,7 +105,7 @@ function createStore(area) {
 		 * Parse JSON with validator guard (STORAGE-NAMESPACE-v10 § 2).
 		 * @template T
 		 * @param {string} key
-		 * @param {((val: unknown) => val is T) | ((val: any) => boolean)} [isValid]
+		 * @param {((val: unknown) => val is T) | ((val: unknown) => boolean)} [isValid]
 		 * @returns {T | null}
 		 */
 		getJSON(key, isValid) {
