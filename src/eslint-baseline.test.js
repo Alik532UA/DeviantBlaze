@@ -77,13 +77,15 @@ const optionsOf = (entry) => (Array.isArray(entry) ? entry.slice(1) : []);
  * @param {unknown} node
  * @returns {boolean}
  */
-const hasHtmlTag = (node) =>
-	Array.isArray(node)
-		? node.some(hasHtmlTag)
-		: !!node &&
-			typeof node === 'object' &&
-			(/** @type {{ type?: unknown }} */ (node).type === 'HtmlTag' ||
-				Object.entries(node).some(([key, value]) => key !== 'parent' && hasHtmlTag(value)));
+const hasHtmlTag = (node) => {
+	if (Array.isArray(node)) return node.some(hasHtmlTag);
+	if (!node || typeof node !== 'object') return false;
+	const typed = /** @type {{ type?: unknown }} */ (node);
+	return (
+		typed.type === 'HtmlTag' ||
+		Object.entries(node).some(([key, value]) => key !== 'parent' && hasHtmlTag(value))
+	);
+};
 
 /**
  * @param {string} rule
@@ -132,11 +134,10 @@ describe('базовий набір ESLint (§ 6.4.2)', () => {
 		const bad = [];
 		for (const [file, rules] of configs) {
 			if (rules === null) continue;
-			const paths = optionsOf(rules['no-restricted-imports']).flatMap((o) =>
-				(/** @type {{ paths?: Array<string | { name: string }> }} */ (o).paths ?? []).map((p) =>
-					typeof p === 'string' ? p : p.name
-				)
-			);
+			const paths = optionsOf(rules['no-restricted-imports']).flatMap((o) => {
+				const opt = /** @type {{ paths?: Array<string | { name: string }> }} */ (o);
+				return (opt.paths ?? []).map((p) => (typeof p === 'string' ? p : p.name));
+			});
 			const lostPaths = IMPORT_PATHS.filter((name) => !paths.includes(name));
 			if (!isOff(rules['no-restricted-imports']) && lostPaths.length) {
 				bad.push(`${file}: no-restricted-imports не називає ${lostPaths.join(', ')}`);
@@ -204,7 +205,9 @@ describe('борг ESLint — рівно записане число (§ 6.4.3)'
 			const declared = DEBT[rule] ?? 0;
 			if (actual > declared) drift.push(`${rule}: борг ВИРІС — ${actual} проти ${declared}`);
 			else if (actual < declared) {
-				drift.push(`${rule}: ${actual} проти записаних ${declared} — опустити число тим самим комітом`);
+				drift.push(
+					`${rule}: ${actual} проти записаних ${declared} — опустити число тим самим комітом`
+				);
 			}
 		}
 		expect(drift, drift.join('\n')).toEqual([]);

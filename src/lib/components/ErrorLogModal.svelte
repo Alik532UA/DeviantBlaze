@@ -316,7 +316,9 @@
 											<span class="meta-pill">{item.category}</span>
 										{/if}
 									</div>
-									<span class="event-time">{new Date(item.timestamp).toLocaleTimeString('uk-UA')}</span>
+									<span class="event-time">
+										{new Date(item.timestamp).toLocaleTimeString('uk-UA')}
+									</span>
 								</div>
 								<div class="event-message">{item.message}</div>
 								{#if item.data}

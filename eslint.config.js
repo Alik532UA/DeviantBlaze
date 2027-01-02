@@ -68,7 +68,10 @@ export default defineConfig(
 			'no-new-func': 'error',
 			'no-script-url': 'error',
 			'@typescript-eslint/no-explicit-any': 'error',
-			'@typescript-eslint/ban-ts-comment': ['error', { 'ts-expect-error': 'allow-with-description' }],
+			'@typescript-eslint/ban-ts-comment': [
+				'error',
+				{ 'ts-expect-error': 'allow-with-description' }
+			],
 			'@typescript-eslint/no-unused-vars': [
 				'error',
 				{ argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }
