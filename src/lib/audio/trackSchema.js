@@ -4,6 +4,18 @@
  */
 
 /**
+ * @param {string} value
+ * @returns {boolean}
+ */
+function hasControlChar(value) {
+	for (let i = 0; i < value.length; i += 1) {
+		const code = value.charCodeAt(i);
+		if (code < 0x20 || code === 0x7f) return true;
+	}
+	return false;
+}
+
+/**
  * Дозволяє лише безпечні джерела аудіо (SECURITY-v11 § 5.1):
  * відносні шляхи (без protocol-relative `//`), `https:` і `blob:`.
  * @param {unknown} raw
@@ -12,10 +24,10 @@
 export function isAllowedAudioSrc(raw) {
 	if (typeof raw !== 'string') return false;
 	const trimmed = raw.trim();
-	if (!trimmed || /^[\\/]{2}/.test(trimmed)) return false;
+	if (!trimmed || hasControlChar(trimmed) || /^[\\/]{2}/.test(trimmed)) return false;
 
 	if (trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('../')) {
-		return !trimmed.startsWith('/\\');
+		return true;
 	}
 
 	try {

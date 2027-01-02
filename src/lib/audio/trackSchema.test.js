@@ -48,6 +48,11 @@ describe('Scalable Audio Media & Album Schema (AUDIO-SCALE-v10)', () => {
 		'file:///etc/passwd',
 		'//evil.example/a.mp3',
 		'/\\evil.example/a.mp3',
+		'/\t/evil.example/a.mp3',
+		'/\n/evil.example/a.mp3',
+		'/\r/evil.example/a.mp3',
+		'/\t\\evil.example/a.mp3',
+		'\u0001//evil.example/a.mp3',
 		'foo:bar',
 		'https:track.mp3'
 	])('rejects disallowed audioSrc URL (%s)', (audioSrc) => {
