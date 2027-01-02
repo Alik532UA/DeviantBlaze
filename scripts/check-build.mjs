@@ -1,5 +1,6 @@
 import { checkPrerenderEntries, checkSeo } from './check-build/seo.mjs';
 import { checkRobotsAndLlms } from './check-build/robots-llms.mjs';
+import { checkSecurityBuild } from './check-build/security.mjs';
 import { checkHiddenPages } from './check-hidden-pages.mjs';
 
 const BUILD = 'build';
@@ -20,7 +21,8 @@ const policy = {
 const PARTS = [
 	['SEO § 6.1', () => [...checkSeo(BUILD, policy), ...checkPrerenderEntries(BUILD, policy)]],
 	['SEO § 7.5', () => checkRobotsAndLlms(BUILD, policy)],
-	['BETA-CHECKLIST § 5.5', () => checkHiddenPages(BUILD)]
+	['BETA-CHECKLIST § 5.5', () => checkHiddenPages(BUILD)],
+	['SECURITY-v11 § 12.1 / § 6.3.2 / § 4', () => checkSecurityBuild(BUILD)]
 ];
 
 let totalProblems = 0;

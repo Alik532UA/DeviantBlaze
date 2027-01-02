@@ -85,11 +85,12 @@ export default defineConfig(
 		}
 	},
 	{
-		// Файлові винятки: статичні SVG-іконки з getIcon() — AST-наявність {@html} стереже eslint-baseline.test.js.
+		// Файлові винятки: статичні SVG-іконки з getIcon() та JSON-LD через jsonLdScript() — AST-наявність {@html} стереже eslint-baseline.test.js.
 		files: [
 			'src/lib/components/ContactsModal.svelte',
 			'src/lib/components/GalleryModal.svelte',
 			'src/lib/components/HiddenPanel.svelte',
+			'src/lib/components/JsonLd.svelte',
 			'src/lib/components/MusicLinks.svelte',
 			'src/lib/components/PianoModal.svelte',
 			'src/lib/components/TopNav.svelte',
