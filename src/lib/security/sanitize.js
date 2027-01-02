@@ -1,5 +1,6 @@
 /**
- * Санітизація SVG та HTML для DeviantBlaze (SECURITY-v10 § 5.2).
+ * Екранування тексту для безпечної вставки в HTML (SECURITY-v11 § 5.2).
+ * Для довільного HTML/SVG потрібен allowlist-парсер (наприклад, DOMPurify), а не regex.
  */
 
 /**
@@ -15,27 +16,4 @@ export function escapeHtml(str) {
 		.replace(/>/g, '&gt;')
 		.replace(/"/g, '&quot;')
 		.replace(/'/g, '&#39;');
-}
-
-/**
- * Санітизація SVG-вмісту від шкідливих скриптів та обробників подій.
- * @param {string} svg
- * @returns {string}
- */
-export function sanitizeSvg(svg) {
-	if (!svg) return '';
-	return svg
-		.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-		.replace(/\bon\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-		.replace(/javascript:/gi, '');
-}
-
-/**
- * Санітизація довільного HTML.
- * @param {string} dirty
- * @returns {string}
- */
-export function sanitizeHtml(dirty) {
-	if (!dirty) return '';
-	return sanitizeSvg(dirty);
 }

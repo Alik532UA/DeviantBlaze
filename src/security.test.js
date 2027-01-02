@@ -50,7 +50,7 @@ describe('безпека — джерела (SECURITY-v11)', () => {
 		expect(bad, `заборонені конструкції:\n${bad.join('\n')}`).toEqual([]);
 	});
 
-	it('кожен {@html} санітизований через #lib/security/ або статичні іконки (SECURITY-v11 § 5.2, § 5.3)', () => {
+	it('кожен {@html} використовує jsonLdScript із #lib/security/ або статичні іконки (SECURITY-v11 § 5.2, § 5.3)', () => {
 		const bad = [];
 		for (const file of sources.filter((f) => f.endsWith('.svelte'))) {
 			const content = withoutComments(read(file));
@@ -58,15 +58,12 @@ describe('безпека — джерела (SECURITY-v11)', () => {
 				/import\s+\{[^}]*\bjsonLdScript\b[^}]*\}\s+from\s+['"]#lib\/security\/jsonLd\.js['"]/.test(
 					content
 				);
-			const importsSanitize =
-				/import\s+\{[^}]*\bsanitizeHtml\b[^}]*\}\s+from\s+['"]#lib\/security\//.test(content);
 			for (const match of content.matchAll(/\{@html\s+([^}]+)\}/g)) {
 				const expression = match[1].trim();
 				const isStaticIcon =
 					/^(?:getIcon\(|isFullscreen\s*\?\s*getIcon\(|icon(?:Data)?\.svg$)/.test(expression);
 				const isJsonLd = importsJsonLd && /\bjsonLdScript\s*\(/.test(expression);
-				const isSanitized = importsSanitize && /\bsanitizeHtml\s*\(/.test(expression);
-				if (!isStaticIcon && !isJsonLd && !isSanitized) {
+				if (!isStaticIcon && !isJsonLd) {
 					bad.push(`${file}: {@html ${expression.slice(0, 60)}}`);
 				}
 			}

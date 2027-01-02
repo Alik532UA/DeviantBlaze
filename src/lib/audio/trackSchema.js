@@ -4,6 +4,32 @@
  */
 
 /**
+ * Дозволяє лише безпечні джерела аудіо (SECURITY-v11 § 5.1):
+ * відносні шляхи (без protocol-relative `//`), `https:` і `blob:`.
+ * @param {unknown} raw
+ * @returns {boolean}
+ */
+export function isAllowedAudioSrc(raw) {
+	if (typeof raw !== 'string') return false;
+	const trimmed = raw.trim();
+	if (!trimmed || /^[\\/]{2}/.test(trimmed)) return false;
+
+	if (trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('../')) {
+		return !trimmed.startsWith('/\\');
+	}
+
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol === 'https:') return /^https:\/\//i.test(trimmed);
+		return parsed.protocol === 'blob:';
+	} catch {
+		const colon = trimmed.indexOf(':');
+		const slash = trimmed.indexOf('/');
+		return colon === -1 || (slash !== -1 && slash < colon);
+	}
+}
+
+/**
  * @param {unknown} track
  * @returns {track is import('../types/audio').TrackMetadata}
  */
@@ -13,8 +39,9 @@ export function validateTrack(track) {
 
 	if (typeof t.id !== 'string' || !t.id.trim()) return false;
 	if (typeof t.title !== 'string' || !t.title.trim()) return false;
-	if (typeof t.audioSrc !== 'string' || !t.audioSrc.trim()) return false;
-	if (typeof t.duration !== 'number' || t.duration <= 0) return false;
+	if (!isAllowedAudioSrc(t.audioSrc)) return false;
+	if (typeof t.duration !== 'number' || !Number.isFinite(t.duration) || t.duration <= 0)
+		return false;
 
 	return true;
 }
